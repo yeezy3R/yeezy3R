@@ -3,6 +3,7 @@ name: Update profile cards
 # Generates the stats, top languages and contribution snake images
 # inside this repository, so the README no longer depends on the
 # public github-readme-stats server (which is often rate-limited).
+# Stats and languages come from .github/scripts/cards.py (public data only).
 
 on:
   schedule:
@@ -25,21 +26,12 @@ jobs:
       - name: Make sure the output folder exists
         run: mkdir -p profile
 
-      - name: Stats card
-        uses: readme-tools/github-readme-stats-action@v1
-        with:
-          card: stats
-          options: username=${{ github.repository_owner }}&show_icons=true&hide_border=true&bg_color=0d1117&title_color=f2c14e&icon_color=f2c14e&text_color=c9d1d9
-          path: profile/stats.svg
-          token: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Top languages card
-        uses: readme-tools/github-readme-stats-action@v1
-        with:
-          card: top-langs
-          options: username=${{ github.repository_owner }}&layout=compact&hide_border=true&bg_color=0d1117&title_color=f2c14e&text_color=c9d1d9
-          path: profile/top-langs.svg
-          token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Stats and top languages cards
+        run: python3 .github/scripts/cards.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_USER: ${{ github.repository_owner }}
+          OUT_DIR: profile
 
       - name: Contribution snake
         uses: Platane/snk/svg-only@v3
