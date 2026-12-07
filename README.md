@@ -1,4 +1,3 @@
-[README.md](https://github.com/user-attachments/files/35992773/README.md)
 <p align="center">
   <img src="https://capsule-render.vercel.app/api?type=waving&height=220&color=0:0d1117,60:1a1a1f,100:f2c14e&text=Diogo%20Ferreira&fontColor=ffffff&fontSize=52&fontAlignY=38&desc=C%23%20%2F%20.NET%20Developer%20%20%C2%B7%20%20software%20and%20games&descAlignY=60&descSize=18&animation=fadeIn" alt="Diogo Ferreira, C# / .NET developer" width="100%">
 </p>
